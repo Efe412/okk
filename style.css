@@ -144,18 +144,21 @@ html, body {
 
 .news-container {
     display: flex;
+    justify-content: center;
     overflow: hidden;
     gap: 20px;
 }
 
 .news-item {
     min-width: 300px;
+    max-width: 400px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     padding: 20px;
     text-align: center;
     transition: all 0.3s ease;
     display: none;
+    margin: 0 auto;
 }
 
 .news-item.active {

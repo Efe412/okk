@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
     nextBtn.addEventListener('click', nextNews);
     prevBtn.addEventListener('click', prevNews);
 
-    // Auto-advance news every 5 seconds
-    setInterval(nextNews, 5000);
+    // Auto-advance news every 4 seconds
+    setInterval(nextNews, 4000);
 
     // Smooth scrolling for navigation links
     document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
@@ -100,6 +100,22 @@ document.addEventListener('DOMContentLoaded', function() {
         img.addEventListener('mouseleave', function() {
             this.style.transform = 'scale(1)';
         });
+    });
+
+    // Chroma sistem - klavye dinleyicisi
+    let chromaInput = '';
+    document.addEventListener('keydown', function(e) {
+        chromaInput += e.key.toLowerCase();
+        
+        // Son 6 karakteri kontrol et
+        if (chromaInput.length > 6) {
+            chromaInput = chromaInput.slice(-6);
+        }
+        
+        if (chromaInput === 'chroma') {
+            window.open('admin.html', '_blank');
+            chromaInput = '';
+        }
     });
 
     console.log('BTF Özel Kuvvetler Komutanlığı sitesi yüklendi.');
