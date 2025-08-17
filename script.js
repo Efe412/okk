@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mainContent.style.transition = 'opacity 0.5s ease-in-out';
     }, 3000);
 
-    // News slider functionality
+    // News slider functionality (hidden but functional)
     const newsItems = document.querySelectorAll('.news-item');
     const prevBtn = document.querySelector('.prev-btn');
     const nextBtn = document.querySelector('.next-btn');
@@ -40,19 +40,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Event listeners for news navigation
-    nextBtn.addEventListener('click', nextNews);
-    prevBtn.addEventListener('click', prevNews);
+    if (nextBtn) nextBtn.addEventListener('click', nextNews);
+    if (prevBtn) prevBtn.addEventListener('click', prevNews);
 
     // Auto-advance news every 4 seconds
     setInterval(nextNews, 4000);
 
     // Smooth scrolling for navigation links
-    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
+            
+            // Remove active class from all links
+            document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Scroll to corresponding section if exists
+            const target = this.getAttribute('href');
+            const targetSection = document.querySelector(target);
+            if (targetSection) {
+                targetSection.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
                 });
@@ -60,11 +69,86 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Floating button functionality
+    const floatingButton = document.querySelector('.terfi-button');
+    if (floatingButton) {
+        floatingButton.addEventListener('click', function() {
+            const terfiSection = document.getElementById('terfi-section');
+            if (terfiSection) {
+                terfiSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+
+    // Title animation - Letter by letter deletion and recreation
+    const titleElement = document.getElementById('page-title');
+    const originalTitle = 'Özel Kuvvetler Komutanlığı';
+    let currentTitle = originalTitle;
+    let isDeleting = false;
+    let letterIndex = 0;
+
+    function animateTitle() {
+        if (isDeleting) {
+            // Delete letters one by one
+            if (letterIndex > 1) { // Keep at least "Ö"
+                currentTitle = originalTitle.substring(0, letterIndex - 1);
+                titleElement.textContent = currentTitle;
+                letterIndex--;
+                setTimeout(animateTitle, 1000); // 1 second between each letter deletion
+            } else {
+                // Start adding letters back
+                isDeleting = false;
+                letterIndex = 1;
+                setTimeout(animateTitle, 1000);
+            }
+        } else {
+            // Add letters one by one
+            if (letterIndex < originalTitle.length) {
+                letterIndex++;
+                currentTitle = originalTitle.substring(0, letterIndex);
+                titleElement.textContent = currentTitle;
+                setTimeout(animateTitle, 1000); // 1 second between each letter addition
+            } else {
+                // Start deleting again after full title is shown
+                isDeleting = true;
+                letterIndex = originalTitle.length;
+                setTimeout(animateTitle, 3000); // Wait 3 seconds before starting to delete
+            }
+        }
+    }
+
+    // Start title animation after intro
+    setTimeout(() => {
+        animateTitle();
+    }, 4000);
+
+    // Chroma system - keyboard listener
+    let chromaInput = '';
+    document.addEventListener('keydown', function(e) {
+        chromaInput += e.key.toLowerCase();
+        
+        // Keep only last 6 characters
+        if (chromaInput.length > 6) {
+            chromaInput = chromaInput.slice(-6);
+        }
+        
+        if (chromaInput === 'chroma') {
+            window.open('admin.html', '_blank');
+            chromaInput = '';
+        }
+    });
+
     // Add parallax effect to background
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
-        const parallax = scrolled * 0.5;
-        document.body.style.backgroundPositionY = parallax + 'px';
+        const parallax = scrolled * 0.2;
+        const bannerContent = document.querySelector('.banner-content');
+        if (bannerContent) {
+            bannerContent.style.transform = `translateY(${parallax}px)`;
+        }
     });
 
     // Add fade-in animation for sections when they come into view
@@ -83,39 +167,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
 
     // Observe sections for animation
-    document.querySelectorAll('.promotion-section, .news-section, .bottom-section').forEach(section => {
+    document.querySelectorAll('.terfi-content, .btf-logo-section').forEach(section => {
         section.style.opacity = '0';
         section.style.transform = 'translateY(30px)';
         section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
         observer.observe(section);
-    });
-
-    // Add hover effects for images
-    document.querySelectorAll('img').forEach(img => {
-        img.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.05)';
-            this.style.transition = 'transform 0.3s ease';
-        });
-        
-        img.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    });
-
-    // Chroma sistem - klavye dinleyicisi
-    let chromaInput = '';
-    document.addEventListener('keydown', function(e) {
-        chromaInput += e.key.toLowerCase();
-        
-        // Son 6 karakteri kontrol et
-        if (chromaInput.length > 6) {
-            chromaInput = chromaInput.slice(-6);
-        }
-        
-        if (chromaInput === 'chroma') {
-            window.open('admin.html', '_blank');
-            chromaInput = '';
-        }
     });
 
     console.log('BTF Özel Kuvvetler Komutanlığı sitesi yüklendi.');
