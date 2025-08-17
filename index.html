@@ -1,16 +1,124 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Kuvvetler Komutanlığı - BTF</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
-
 <body>
-  Hello world
-  <script src="script.js"></script>
-</body>
+    <!-- Intro Animation -->
+    <div id="intro" class="intro-overlay">
+        <div class="intro-content">
+            <img src="attached_assets/noFilter (1)-photoaidcom-cropped_1755460963047.webp" alt="BTF Logo" class="intro-logo">
+        </div>
+    </div>
 
+    <!-- Main Website -->
+    <div id="main-content" class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="attached_assets/btfokk_1755460832850.png" alt="Özel Kuvvetler Komutanlığı" class="main-logo">
+            </div>
+            <h1>Özel Kuvvetler Komutanlığı</h1>
+            <nav>
+                <ul>
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#haberler">Haberler</a></li>
+                    <li><a href="#terfi-sistemi">Terfi Sistemi</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- News Section -->
+        <section id="haberler" class="news-section">
+            <h2>Son Dakika Haberler</h2>
+            <div class="news-slider">
+                <div class="news-container">
+                    <div class="news-item active">
+                        <img src="https://via.placeholder.com/300x200?text=Haber+1" alt="Haber 1">
+                        <h3>Türkiye Cumhuriyeti Gündem 1</h3>
+                        <p>Son dakika gelişmeleri...</p>
+                    </div>
+                    <div class="news-item">
+                        <img src="https://via.placeholder.com/300x200?text=Haber+2" alt="Haber 2">
+                        <h3>Türkiye Cumhuriyeti Gündem 2</h3>
+                        <p>Son dakika gelişmeleri...</p>
+                    </div>
+                    <div class="news-item">
+                        <img src="https://via.placeholder.com/300x200?text=Haber+3" alt="Haber 3">
+                        <h3>Türkiye Cumhuriyeti Gündem 3</h3>
+                        <p>Son dakika gelişmeleri...</p>
+                    </div>
+                    <div class="news-item">
+                        <img src="https://via.placeholder.com/300x200?text=Haber+4" alt="Haber 4">
+                        <h3>Türkiye Cumhuriyeti Gündem 4</h3>
+                        <p>Son dakika gelişmeleri...</p>
+                    </div>
+                    <div class="news-item">
+                        <img src="https://via.placeholder.com/300x200?text=Haber+5" alt="Haber 5">
+                        <h3>Türkiye Cumhuriyeti Gündem 5</h3>
+                        <p>Son dakika gelişmeleri...</p>
+                    </div>
+                </div>
+                <button class="news-btn prev-btn">‹</button>
+                <button class="news-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-section">
+            <!-- Promotion System Section -->
+            <section id="terfi-sistemi" class="promotion-section">
+                <h2>Terfi Sistemi</h2>
+                <div class="promotion-image">
+                    <img src="attached_assets/image_1755460851755.png" alt="Terfi Sistemi" class="system-image">
+                </div>
+                
+                <div class="promotion-content">
+                    <h3>Özel Kuvvetler Terfi Sistemi</h3>
+                    <p>Özel Kuvvetler Komutanlığı bünyesindeki personelin kariyer gelişimi ve terfi süreçleri aşağıdaki kriterlere göre değerlendirilmektedir.</p>
+                    
+                    <div class="rank-structure">
+                        <div class="rank-item">
+                            <h4>Subay Kadrosu</h4>
+                            <ul>
+                                <li>Teğmen → Üsteğmen: 2 yıl</li>
+                                <li>Üsteğmen → Yüzbaşı: 4 yıl</li>
+                                <li>Yüzbaşı → Binbaşı: 6 yıl</li>
+                                <li>Binbaşı → Yarbay: 8 yıl</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="rank-item">
+                            <h4>Astsubay Kadrosu</h4>
+                            <ul>
+                                <li>Astsubay → Üstastsubay: 3 yıl</li>
+                                <li>Üstastsubay → Başastsubay: 5 yıl</li>
+                                <li>Başastsubay → Astsubay Başçavuş: 7 yıl</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Image Section -->
+            <section class="bottom-section">
+                <div class="bottom-image">
+                    <img src="attached_assets/image_1755460854898.png" alt="Özel Kuvvetler" class="bottom-img">
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Özel Kuvvetler Komutanlığı - Türkiye Cumhuriyeti</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
