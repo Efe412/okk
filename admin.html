@@ -9,62 +9,53 @@
     <link href="admin.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-    <!-- Kicked User Modal -->
-    <div id="kickModal" class="modal">
-        <div class="modal-content">
-            <div class="error-code">404</div>
-            <h2>Wumpus orosbusu tarafından bu siteden atıldınız</h2>
-            <p>Bu sayfaya erişim izniniz bulunmamaktadır.</p>
-        </div>
-    </div>
-
     <div class="admin-container">
-        <!-- Admin Header -->
         <header class="admin-header">
             <img src="attached_assets/noFilter (1)-photoaidcom-cropped_1755460963047.webp" alt="BTF Logo" class="admin-logo">
             <h1>BTF Admin Panel</h1>
-            <p class="admin-subtitle">Özel Kuvvetler Komutanlığı - Yönetim Paneli</p>
+            <div class="admin-subtitle">Özel Kuvvetler Komutanlığı - Kullanıcı Takip Sistemi</div>
         </header>
 
-        <!-- Statistics Section -->
-        <section class="stats-section">
+        <div class="stats-section">
             <div class="stat-card">
-                <h3>Toplam Kullanıcı</h3>
-                <div class="stat-number" id="totalUsers">0</div>
+                <h3>Aktif Kullanıcılar</h3>
+                <span class="stat-number" id="activeUsers">0</span>
             </div>
             <div class="stat-card">
-                <h3>Aktif Kullanıcı</h3>
-                <div class="stat-number" id="activeUsers">0</div>
+                <h3>Toplam Ziyaret</h3>
+                <span class="stat-number" id="totalVisits">0</span>
             </div>
             <div class="stat-card">
-                <h3>Çevrimdışı</h3>
-                <div class="stat-number" id="offlineUsers">0</div>
+                <h3>Bugünkü Ziyaret</h3>
+                <span class="stat-number" id="todayVisits">0</span>
             </div>
-            <div class="stat-card">
-                <h3>Atılan Kullanıcı</h3>
-                <div class="stat-number" id="kickedUsers">0</div>
-            </div>
-        </section>
+        </div>
 
-        <!-- Users Section -->
-        <section class="users-section">
-            <h2>Kullanıcı Takip Sistemi</h2>
-            
+        <div class="users-section">
+            <h2>Kullanıcı Listesi</h2>
             <div class="users-table">
                 <div class="table-header">
                     <div>IP Adresi</div>
                     <div>Şehir</div>
-                    <div>Telefon</div>
+                    <div>Telefon Markası</div>
                     <div>Giriş Zamanı</div>
                     <div>Durum</div>
                     <div>İşlem</div>
                 </div>
-                
-                <div class="users-list" id="usersList">
-                    <!-- Users will be populated here by JavaScript -->
+                <div id="usersList" class="users-list">
+                    <!-- Kullanıcılar buraya eklenecek -->
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+
+    <!-- Kick Modal -->
+    <div id="kickModal" class="modal">
+        <div class="modal-content">
+            <h2>Wumpus orosbusu tarafından bu siteden atıldınız</h2>
+            <div class="error-code">ERROR 404</div>
+            <p>Bağlantınız sonlandırıldı.</p>
+        </div>
     </div>
 
     <script src="admin.js"></script>
